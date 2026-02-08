@@ -1,0 +1,150 @@
+:root {
+  --bg-dark: #0f1115;
+  --bg-card: #1a1d24;
+  --text-primary: #e0e0e0;
+  --text-secondary: #888;
+  --accent-green: #00ff88;
+  --accent-red: #ff4d4d;
+  --accent-blue: #2979ff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layout */
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-blue);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  flex: 1;
+}
+
+/* Cards */
+.card {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #333;
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-wrapper {
+  flex: 1;
+  min-height: 400px;
+}
+
+/* Sidebar Stats */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stat-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.text-green { color: var(--accent-green); }
+
+/* Controls */
+.btn-toggle {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+}
+
+.btn-start {
+  background-color: var(--accent-blue);
+  color: white;
+}
+
+.btn-start:hover { background-color: #1e64d4; }
+
+.btn-stop {
+  background-color: var(--accent-red);
+  color: white;
+}
+
+.btn-stop:hover { background-color: #d41e1e; }
+
+/* Trades List */
+.trade-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.trade-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #333;
+  font-size: 0.9rem;
+}
+
+.trade-item.buy .trade-type { color: var(--accent-green); font-weight: bold; }
+.trade-item.sell .trade-type { color: var(--accent-red); font-weight: bold; }
+
+.trade-pnl.win { color: var(--accent-green); }
+.trade-pnl.loss { color: var(--accent-red); }
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 20px;
+  font-style: italic;
+}
